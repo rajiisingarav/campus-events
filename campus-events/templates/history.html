@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block content %}<h1>My registrations</h1>
+<div class="scroll"><table><tr><th>Event</th><th>Date</th><th>Venue</th><th>Status</th><th>Attendance</th><th></th></tr>
+{% for r in rows %}<tr><td>{{r.title}}</td><td>{{r.date}}</td><td>{{r.venue}}</td><td>{{r.status}}</td><td>{{r.attendance or 'not marked'}}</td>
+<td>{% if r.status=='registered' and r.date>today %}<form method="post" action="/events/{{r.event_id}}/cancel" data-confirm="Cancel this registration?"><input type="hidden" name="csrf" value="{{csrf}}"><button class="danger">Cancel</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="6">No registrations yet. <a href="/">Browse events</a></td></tr>{% endfor %}</table></div>
+{% endblock %}

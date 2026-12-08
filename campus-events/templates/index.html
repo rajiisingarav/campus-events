@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block content %}
+<header class="hero"><h1>What’s on at campus</h1><p>Find an event, save your seat, show up.</p></header>
+<form class="filters">
+<input name="q" value="{{q}}" placeholder="Search title, venue or topic" aria-label="Search">
+<select name="category" aria-label="Category"><option value="">All categories</option>{% for c in categories %}<option {{'selected' if c==cat}}>{{c}}</option>{% endfor %}</select>
+<input type="date" name="date" value="{{on}}" aria-label="Date"><button>Search</button><a href="/">Clear</a></form>
+<div class="grid">{% for e in events %}<article class="ticket">
+<div class="stub"><strong>{{e.date[8:]}}</strong><span>{{['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][e.date[5:7]|int-1]}}</span></div>
+<div class="body"><h2>{{e.title}}</h2><span class="tag">{{e.category}}</span><p>{{e.description}}</p>
+<p>{{e.time}} at {{e.venue}}<br>{{[e.capacity-e.taken,0]|max}} of {{e.capacity}} seats left</p>
+{% if not user %}<a class="btn" href="/login">Log in to register</a>
+{% elif user.role=='admin' %}<a class="btn" href="/admin/events/{{e.id}}/students">View students</a>
+{% elif e.id in mine %}<a class="btn done" href="/my-registrations">Registered</a>
+{% elif e.taken>=e.capacity %}<button disabled>Event full</button>
+{% else %}<form method="post" action="/events/{{e.id}}/register"><input type="hidden" name="csrf" value="{{csrf}}"><button>Register</button></form>{% endif %}
+</div></article>{% else %}<p>No upcoming events match. Clear the filters to see all events.</p>{% endfor %}</div>
+{% endblock %}

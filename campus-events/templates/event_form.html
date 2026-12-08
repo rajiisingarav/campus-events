@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block content %}
+<form method="post" class="panel narrow"><h1>{{'Edit event' if eid else 'Create event'}}</h1><input type="hidden" name="csrf" value="{{csrf}}">
+<label>Title<input name="title" required maxlength="100" value="{{e.title}}"></label>
+<label>Category<select name="category">{% for c in categories %}<option {{'selected' if c==e.category}}>{{c}}</option>{% endfor %}</select></label>
+<label>Date<input type="date" name="date" required value="{{e.date}}"></label>
+<label>Time<input type="time" name="time" required value="{{e.time}}"></label>
+<label>Venue<input name="venue" required value="{{e.venue}}"></label>
+<label>Capacity<input type="number" name="capacity" min="1" max="100000" required value="{{e.capacity}}"></label>
+<label>Description<textarea name="description" required rows="4">{{e.description}}</textarea></label>
+<button>Save event</button> <a href="/admin">Back to dashboard</a></form>
+{% endblock %}
